@@ -22,5 +22,9 @@
   "dependencies": {
     "react": "catalog:",
     "react-dom": "catalog:"
+  },
+  "exports": {
+    "./theme.css": "./src/theme.css",
+    "./*": "./src/*.tsx"
   }
 }
