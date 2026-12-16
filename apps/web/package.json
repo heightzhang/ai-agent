@@ -3,19 +3,34 @@
   "version": "0.1.0",
   "type": "module",
   "private": true,
+  "imports": {
+    "#http-env": {
+      "react-server": "./src/env.server.ts",
+      "default": "./src/env.client.ts"
+    }
+  },
   "scripts": {
     "dev": "next dev --port 3000",
+    "dev:test": "node --env-file=.env.test node_modules/next/dist/bin/next dev --port 3000",
     "build": "next build",
     "start": "next start",
     "lint": "eslint --max-warnings 0",
     "check-types": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "uuidv7": "catalog:",
+    "@tanstack/react-query": "catalog:",
+    "@repo/http": "workspace:*",
     "@repo/ui": "workspace:*",
     "next": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "tailwindcss": "catalog:",
+    "@repo/api": "workspace:*",
+    "@repo/contracts": "workspace:*",
+    "hono": "catalog:",
+    "server-only": "catalog:",
+    "zod": "catalog:",
     "@tailwindcss/postcss": "catalog:"
   },
   "devDependencies": {
